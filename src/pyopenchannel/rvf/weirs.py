@@ -39,7 +39,6 @@ from ..geometry import ChannelGeometry
 from ..units import get_gravity
 from ..validators import validate_depth, validate_discharge
 from .core import RVFSolver
-from .gates import CavitationRisk
 
 
 class WeirType(Enum):
