@@ -16,24 +16,24 @@ Designed for gradually varied flow analysis, backwater computations,
 and other hydraulic applications requiring high precision.
 """
 
-from .integration import (
-    RungeKutta4,
-    RungeKuttaFehlberg45,
-    DormandPrince,
-    AdaptiveIntegrator,
-    IntegrationResult,
-    EventType,
-    Event,
-    EventDetector,
-    AnalyticalValidator,
-)
-
 from .finite_difference import (
-    FiniteDifferenceMethod,
-    CentralDifference,
     BackwardDifference,
+    CentralDifference,
+    FiniteDifferenceMethod,
     ForwardDifference,
 )
+from .integration import (
+    AdaptiveIntegrator,
+    AnalyticalValidator,
+    DormandPrince,
+    Event,
+    EventDetector,
+    EventType,
+    IntegrationResult,
+    RungeKutta4,
+    RungeKuttaFehlberg45,
+)
+
 
 # Root finding methods (to be implemented)
 # from .root_finding import (
@@ -46,26 +46,23 @@ from .finite_difference import (
 __all__ = [
     # Integration methods
     "RungeKutta4",
-    "RungeKuttaFehlberg45", 
+    "RungeKuttaFehlberg45",
     "DormandPrince",
     "AdaptiveIntegrator",
     "IntegrationResult",
-    
     # Event detection and validation
     "EventType",
-    "Event", 
+    "Event",
     "EventDetector",
     "AnalyticalValidator",
-    
     # Finite difference methods
     "FiniteDifferenceMethod",
     "CentralDifference",
-    "BackwardDifference", 
+    "BackwardDifference",
     "ForwardDifference",
-    
     # Root finding methods (to be implemented)
     # "NewtonRaphson",
-    # "Bisection", 
+    # "Bisection",
     # "Secant",
     # "BrentMethod",
 ]

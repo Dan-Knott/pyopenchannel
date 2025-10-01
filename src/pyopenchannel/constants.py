@@ -18,6 +18,7 @@ The constants are used in the open channel flow calculations.
 
 import math
 
+
 # Physical constants
 GRAVITY = 9.81  # m/s² - Standard gravitational acceleration
 WATER_DENSITY = 1000.0  # kg/m³ - Density of water at 20°C
@@ -32,7 +33,6 @@ MANNING_COEFFICIENTS = {
     "earth_weedy": 0.040,
     "rock_smooth": 0.030,
     "rock_jagged": 0.040,
-    
     # Artificial channels
     "concrete_smooth": 0.012,
     "concrete_rough": 0.017,
@@ -66,11 +66,9 @@ CONVERSION_FACTORS = {
     "in_to_m": 0.0254,
     "m_to_ft": 3.28084,
     "m_to_in": 39.3701,
-    
     # Area
     "ft2_to_m2": 0.092903,
     "m2_to_ft2": 10.7639,
-    
     # Flow rate
     "cfs_to_cms": 0.028317,
     "cms_to_cfs": 35.3147,

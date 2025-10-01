@@ -9,7 +9,7 @@ conditions where flow depth changes rapidly over short distances.
 
 Key Features:
 - Hydraulic jump analysis (all types)
-- Shock wave and surge analysis  
+- Shock wave and surge analysis
 - Automatic GVF-RVF transition detection
 - Energy-momentum balance methods
 - Professional design recommendations
@@ -23,39 +23,40 @@ Components:
 
 # Core RVF components
 from .core import (
-    RVFSolver,
-    RVFAnalyzer,
-    RVFResult,
-    RVFRegime,
+    FVMProfile,
     JumpType,
-    TransitionType,
+    RVFAnalyzer,
+    RVFRegime,
+    RVFResult,
+    RVFSolver,
     ShockProperties,
-    FVMProfile
+    TransitionType,
 )
 
 # Gate flow components
 from .gates import (
-    GateFlowSolver,
+    CavitationRisk,
+    FlowCondition,
     GateFlowAnalyzer,
-    GateFlowResult,
     GateFlowProfile,
+    GateFlowResult,
+    GateFlowSolver,
     GateGeometry,
     GateType,
-    FlowCondition,
-    CavitationRisk
 )
 
 # Weir flow components
 from .weirs import (
-    WeirFlowSolver,
+    AerationLevel,
+    WeirCondition,
     WeirFlowAnalyzer,
-    WeirFlowResult,
     WeirFlowProfile,
+    WeirFlowResult,
+    WeirFlowSolver,
     WeirGeometry,
     WeirType,
-    WeirCondition,
-    AerationLevel
 )
+
 
 # Version info
 __version__ = "0.5.0-dev"
@@ -64,26 +65,23 @@ __version__ = "0.5.0-dev"
 __all__ = [
     # Core classes
     "RVFSolver",
-    "RVFAnalyzer", 
+    "RVFAnalyzer",
     "RVFResult",
-    
     # Gate flow classes
     "GateFlowSolver",
     "GateFlowAnalyzer",
     "GateFlowResult",
     "GateFlowProfile",
     "GateGeometry",
-    
     # Weir flow classes
     "WeirFlowSolver",
-    "WeirFlowAnalyzer", 
+    "WeirFlowAnalyzer",
     "WeirFlowResult",
     "WeirFlowProfile",
     "WeirGeometry",
-    
     # Enums
     "RVFRegime",
-    "JumpType", 
+    "JumpType",
     "TransitionType",
     "GateType",
     "FlowCondition",
@@ -91,7 +89,6 @@ __all__ = [
     "WeirType",
     "WeirCondition",
     "AerationLevel",
-    
     # Data structures
     "ShockProperties",
     "FVMProfile",

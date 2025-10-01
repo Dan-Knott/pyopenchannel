@@ -23,113 +23,94 @@ Applications:
 - Air entrainment analysis
 """
 
-from .core import (
-    FVMGrid,
-    FVMCell,
-    FVMScheme,
-    FVMResult,
-    ConservativeVariables,
-    FluxVector,
-    SourceTerms,
-)
-
-from .schemes import (
-    RoeScheme,
-    HLLScheme,
-    HLLCScheme,
-    LaxFriedrichsScheme,
-)
-
-from .grid import (
-    UniformGrid,
-    AdaptiveGrid,
-    GridRefinement,
-    GridQualityMetrics,
-)
-
 from .boundary import (
     BoundaryCondition,
-    BoundaryManager,
     BoundaryData,
+    BoundaryManager,
     BoundaryType,
-    DirichletBC,
-    NeumannBC,
-    TransmissiveBC,
-    ReflectiveBC,
-    InletBC,
-    OutletBC,
     CriticalBC,
+    DirichletBC,
+    InletBC,
+    NeumannBC,
+    OutletBC,
     RatingCurveBC,
+    ReflectiveBC,
+    TransmissiveBC,
 )
-
+from .core import (
+    ConservativeVariables,
+    FluxVector,
+    FVMCell,
+    FVMGrid,
+    FVMResult,
+    FVMScheme,
+    SourceTerms,
+)
+from .grid import AdaptiveGrid, GridQualityMetrics, GridRefinement, UniformGrid
+from .schemes import HLLCScheme, HLLScheme, LaxFriedrichsScheme, RoeScheme
 from .solver import (
+    ConvergenceCriteria,
     FVMSolver,
     ShallowWaterSolver,
-    TimeIntegrator,
-    ConvergenceCriteria,
     SolutionMonitor,
-    TimeIntegrationMethod,
     SolutionStatus,
+    TimeIntegrationMethod,
+    TimeIntegrator,
 )
-
 from .validation import (
     AnalyticalSolution,
-    ValidationSuite,
-    ErrorMetrics,
     ConvergenceStudy,
-    ValidationResult,
-    ValidationCase,
-    SteadyUniformFlowSolution,
     DamBreakSolution,
-    RiemannProblemSolution,
+    ErrorMetrics,
     ManufacturedSolution,
+    RiemannProblemSolution,
+    SteadyUniformFlowSolution,
+    ValidationCase,
+    ValidationResult,
+    ValidationSuite,
 )
+
 
 __all__ = [
     # Core classes
     "FVMGrid",
-    "FVMCell", 
+    "FVMCell",
     "FVMScheme",
     "FVMResult",
     "ConservativeVariables",
     "FluxVector",
     "SourceTerms",
-    
     # Numerical schemes
     "RoeScheme",
-    "HLLScheme", 
+    "HLLScheme",
     "HLLCScheme",
     "LaxFriedrichsScheme",
-    
     # Grid management
     "UniformGrid",
     "AdaptiveGrid",
     "GridRefinement",
     "GridQualityMetrics",
-    
     # Boundary conditions
     "BoundaryCondition",
     "BoundaryManager",
     "BoundaryData",
     "BoundaryType",
     "DirichletBC",
-    "NeumannBC", 
+    "NeumannBC",
     "TransmissiveBC",
     "ReflectiveBC",
     "InletBC",
     "OutletBC",
     "CriticalBC",
     "RatingCurveBC",
-    
     # Solvers
     "FVMSolver",
-    "ShallowWaterSolver", 
+    "ShallowWaterSolver",
     "TimeIntegrator",
     "ConvergenceCriteria",
     "SolutionMonitor",
     "TimeIntegrationMethod",
     "SolutionStatus",
-    
     # Validation
     "AnalyticalSolution",
     "ValidationSuite",

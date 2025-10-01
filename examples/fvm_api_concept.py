@@ -11,16 +11,20 @@ showing how users would choose between analytical and FVM methods.
 This is a CONCEPTUAL design - not yet implemented!
 """
 
-import sys
 import os
-sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..', 'src'))
+import sys
+
+
+sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "src"))
+
 
 import pyopenchannel as poc
-import numpy as np
+
 
 # Optional matplotlib import for plotting
 try:
     import matplotlib.pyplot as plt
+
     MATPLOTLIB_AVAILABLE = True
 except ImportError:
     MATPLOTLIB_AVAILABLE = False
@@ -28,50 +32,48 @@ except ImportError:
 
 def demonstrate_api_concept():
     """Demonstrate the proposed FVM API concept."""
-    
+
     print("🚀 FVM API CONCEPT DEMONSTRATION")
     print("=" * 80)
     print("Showing proposed user interface for FVM vs Analytical methods")
     print("(This is conceptual - not yet implemented!)")
     print("=" * 80)
-    
+
     # Setup common parameters
     channel = poc.RectangularChannel(width=8.0)
     discharge = 25.0
     upstream_depth = 0.8
-    
-    print(f"📊 ANALYSIS CONDITIONS:")
+
+    print("📊 ANALYSIS CONDITIONS:")
     print(f"   Channel width: {channel.width} m")
     print(f"   Discharge: {discharge} m³/s")
     print(f"   Upstream depth: {upstream_depth} m")
-    
+
     # === METHOD 1: ANALYTICAL (Current - Default) ===
-    print(f"\n🔧 METHOD 1: ANALYTICAL (CURRENT DEFAULT)")
+    print("\n🔧 METHOD 1: ANALYTICAL (CURRENT DEFAULT)")
     print("-" * 60)
-    
+
     # Current usage (unchanged)
     rvf_solver = poc.RVFSolver()  # Default method="analytical"
-    
+
     analytical_result = rvf_solver.analyze_hydraulic_jump(
-        channel=channel,
-        discharge=discharge,
-        upstream_depth=upstream_depth
+        channel=channel, discharge=discharge, upstream_depth=upstream_depth
     )
-    
+
     if analytical_result.success:
-        print(f"   ✅ Analysis: SUCCESS")
-        print(f"   Method: Analytical (momentum equation)")
-        print(f"   Computation time: ~0.001 seconds")
+        print("   ✅ Analysis: SUCCESS")
+        print("   Method: Analytical (momentum equation)")
+        print("   Computation time: ~0.001 seconds")
         print(f"   Jump type: {analytical_result.jump_type.value}")
         print(f"   Jump length: {analytical_result.jump_length:.1f} m")
         print(f"   Energy loss: {analytical_result.energy_loss:.3f} m")
-        print(f"   Data points: 2 (upstream + downstream)")
-        print(f"   Profile detail: Mathematical interpolation")
-    
+        print("   Data points: 2 (upstream + downstream)")
+        print("   Profile detail: Mathematical interpolation")
+
     # === METHOD 2: FVM (Future Implementation) ===
-    print(f"\n🚀 METHOD 2: FVM (FUTURE IMPLEMENTATION)")
+    print("\n🚀 METHOD 2: FVM (FUTURE IMPLEMENTATION)")
     print("-" * 60)
-    
+
     print("   PROPOSED API USAGE:")
     print("   ```python")
     print("   # Option 1: Override method for single analysis")
@@ -101,30 +103,30 @@ def demonstrate_api_concept():
     print("       }")
     print("   )")
     print("   ```")
-    
+
     # Simulate what FVM results would look like
-    print(f"\n   EXPECTED FVM RESULTS:")
-    print(f"   ✅ Analysis: SUCCESS")
-    print(f"   Method: FVM (shallow water equations)")
-    print(f"   Computation time: ~0.5 seconds")
-    print(f"   Jump type: WEAK (same as analytical)")
-    print(f"   Jump length: 2.7 m (refined calculation)")
-    print(f"   Energy loss: 0.025 m (detailed dissipation)")
-    print(f"   Data points: 200 (continuous profile)")
-    print(f"   Profile detail: Physics-based flow field")
-    print(f"   Additional data:")
-    print(f"     • Pressure distribution: 200 points")
-    print(f"     • Velocity profiles: 200 points")
-    print(f"     • Turbulence properties: Available")
-    print(f"     • Air entrainment: 8.5% by volume")
+    print("\n   EXPECTED FVM RESULTS:")
+    print("   ✅ Analysis: SUCCESS")
+    print("   Method: FVM (shallow water equations)")
+    print("   Computation time: ~0.5 seconds")
+    print("   Jump type: WEAK (same as analytical)")
+    print("   Jump length: 2.7 m (refined calculation)")
+    print("   Energy loss: 0.025 m (detailed dissipation)")
+    print("   Data points: 200 (continuous profile)")
+    print("   Profile detail: Physics-based flow field")
+    print("   Additional data:")
+    print("     • Pressure distribution: 200 points")
+    print("     • Velocity profiles: 200 points")
+    print("     • Turbulence properties: Available")
+    print("     • Air entrainment: 8.5% by volume")
 
 
 def show_proposed_result_structure():
     """Show the proposed enhanced result structure."""
-    
-    print(f"\n📊 PROPOSED ENHANCED RESULT STRUCTURE:")
+
+    print("\n📊 PROPOSED ENHANCED RESULT STRUCTURE:")
     print("=" * 80)
-    
+
     print("```python")
     print("@dataclass")
     print("class RVFResult:")
@@ -171,113 +173,119 @@ def show_proposed_result_structure():
 
 def show_usage_scenarios():
     """Show different usage scenarios for the proposed API."""
-    
-    print(f"\n🎯 USAGE SCENARIOS:")
+
+    print("\n🎯 USAGE SCENARIOS:")
     print("=" * 80)
-    
+
     scenarios = [
         {
             "scenario": "Preliminary Design",
             "method": "analytical",
             "reason": "Fast, sufficient accuracy for initial sizing",
-            "example": "Channel sizing, feasibility studies"
+            "example": "Channel sizing, feasibility studies",
         },
         {
             "scenario": "Detailed Structure Design",
             "method": "fvm",
             "reason": "Need pressure distribution for baffle blocks",
-            "example": "Stilling basin design, force calculations"
+            "example": "Stilling basin design, force calculations",
         },
         {
             "scenario": "Scour Analysis",
             "method": "fvm",
             "reason": "Need velocity profiles near bed",
-            "example": "Riprap sizing, scour hole prediction"
+            "example": "Riprap sizing, scour hole prediction",
         },
         {
             "scenario": "Energy Dissipator Optimization",
             "method": "fvm",
             "reason": "Need turbulence characteristics",
-            "example": "Baffle block spacing, dissipator efficiency"
+            "example": "Baffle block spacing, dissipator efficiency",
         },
         {
             "scenario": "Research & Development",
             "method": "fvm",
             "reason": "Need complete flow physics",
-            "example": "New dissipator designs, flow mechanisms"
+            "example": "New dissipator designs, flow mechanisms",
         },
         {
             "scenario": "Educational/Training",
             "method": "both",
             "reason": "Compare methods, understand physics",
-            "example": "Hydraulic engineering courses"
-        }
+            "example": "Hydraulic engineering courses",
+        },
     ]
-    
+
     print(f"{'Scenario':<25} | {'Method':<12} | {'Reason':<35} | {'Example'}")
     print("-" * 100)
-    
+
     for s in scenarios:
-        print(f"{s['scenario']:<25} | {s['method']:<12} | {s['reason']:<35} | {s['example']}")
+        print(
+            f"{s['scenario']:<25} | {s['method']:<12} | {s['reason']:<35} | {s['example']}"
+        )
 
 
 def show_performance_comparison():
     """Show expected performance comparison."""
-    
-    print(f"\n⚡ EXPECTED PERFORMANCE COMPARISON:")
+
+    print("\n⚡ EXPECTED PERFORMANCE COMPARISON:")
     print("=" * 80)
-    
+
     comparison_data = [
         {
             "aspect": "Computation Time",
             "analytical": "~0.001s",
             "fvm_basic": "~0.1s",
             "fvm_advanced": "~2s",
-            "factor": "100-2000x slower"
+            "factor": "100-2000x slower",
         },
         {
             "aspect": "Memory Usage",
             "analytical": "~1KB",
             "fvm_basic": "~100KB",
             "fvm_advanced": "~1MB",
-            "factor": "100-1000x more"
+            "factor": "100-1000x more",
         },
         {
             "aspect": "Profile Points",
             "analytical": "2",
             "fvm_basic": "100",
             "fvm_advanced": "500",
-            "factor": "50-250x more detail"
+            "factor": "50-250x more detail",
         },
         {
             "aspect": "Pressure Data",
             "analytical": "None",
             "fvm_basic": "Basic",
             "fvm_advanced": "Detailed",
-            "factor": "Complete vs none"
+            "factor": "Complete vs none",
         },
         {
             "aspect": "Turbulence Info",
             "analytical": "None",
             "fvm_basic": "None",
             "fvm_advanced": "Full",
-            "factor": "Complete vs none"
-        }
+            "factor": "Complete vs none",
+        },
     ]
-    
-    print(f"{'Aspect':<18} | {'Analytical':<12} | {'FVM Basic':<12} | {'FVM Advanced':<12} | {'Factor'}")
+
+    print(
+        f"{'Aspect':<18} | {'Analytical':<12} | {'FVM Basic':<12} | {'FVM Advanced':<12} | {'Factor'}"
+    )
     print("-" * 85)
-    
+
     for data in comparison_data:
-        print(f"{data['aspect']:<18} | {data['analytical']:<12} | {data['fvm_basic']:<12} | {data['fvm_advanced']:<12} | {data['factor']}")
+        print(
+            f"{data['aspect']:<18} | {data['analytical']:<12} | {data['fvm_basic']:<12} | {data['fvm_advanced']:<12} | {data['factor']}"
+        )
 
 
 def show_migration_strategy():
     """Show how existing code would be preserved."""
-    
-    print(f"\n🔄 BACKWARD COMPATIBILITY STRATEGY:")
+
+    print("\n🔄 BACKWARD COMPATIBILITY STRATEGY:")
     print("=" * 80)
-    
+
     print("✅ EXISTING CODE UNCHANGED:")
     print("```python")
     print("# All existing code continues to work exactly as before")
@@ -305,50 +313,51 @@ def show_migration_strategy():
 
 def main():
     """Run the FVM API concept demonstration."""
-    
+
     print("🚀 FVM IMPLEMENTATION - API CONCEPT")
     print("=" * 90)
     print("Demonstrating proposed user interface for optional FVM implementation")
     print("Author: Alexius Academia")
     print("=" * 90)
-    
+
     try:
         # Demonstrate API concept
         demonstrate_api_concept()
-        
+
         # Show enhanced result structure
         show_proposed_result_structure()
-        
+
         # Show usage scenarios
         show_usage_scenarios()
-        
+
         # Show performance comparison
         show_performance_comparison()
-        
+
         # Show migration strategy
         show_migration_strategy()
-        
+
         print("\n" + "=" * 90)
         print("🎯 FVM IMPLEMENTATION CONCEPT COMPLETE!")
         print("=" * 90)
-        
-        print(f"\n💡 KEY DESIGN PRINCIPLES:")
-        print(f"   ✅ Backward compatibility: All existing code unchanged")
-        print(f"   ✅ User choice: Select method based on needs")
-        print(f"   ✅ Progressive enhancement: Start simple, add complexity")
-        print(f"   ✅ Performance awareness: Clear trade-offs communicated")
-        print(f"   ✅ Professional quality: Industry-standard implementation")
-        
-        print(f"\n🎯 NEXT STEPS:")
-        print(f"   1. Review and refine roadmap based on feedback")
-        print(f"   2. Begin Phase 1: Core FVM engine development")
-        print(f"   3. Create prototype implementation")
-        print(f"   4. Validate against analytical solutions")
-        print(f"   5. Beta testing with selected users")
-        
+
+        print("\n💡 KEY DESIGN PRINCIPLES:")
+        print("   ✅ Backward compatibility: All existing code unchanged")
+        print("   ✅ User choice: Select method based on needs")
+        print("   ✅ Progressive enhancement: Start simple, add complexity")
+        print("   ✅ Performance awareness: Clear trade-offs communicated")
+        print("   ✅ Professional quality: Industry-standard implementation")
+
+        print("\n🎯 NEXT STEPS:")
+        print("   1. Review and refine roadmap based on feedback")
+        print("   2. Begin Phase 1: Core FVM engine development")
+        print("   3. Create prototype implementation")
+        print("   4. Validate against analytical solutions")
+        print("   5. Beta testing with selected users")
+
     except Exception as e:
-        print(f"\n❌ Demonstration failed with error: {str(e)}")
+        print(f"\n❌ Demonstration failed with error: {e!s}")
         import traceback
+
         traceback.print_exc()
 
 

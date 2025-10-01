@@ -18,167 +18,146 @@ __author__ = "Alexius Academia"
 __email__ = "alexius.sayco.academia@gmail.com"
 
 # Core imports for easy access
+from .constants import CONVERSION_FACTORS, GRAVITY, KINEMATIC_VISCOSITY, WATER_DENSITY
+from .design import ChannelDesigner, EconomicSections, OptimalSections
+from .exceptions import (
+    ConvergenceError,
+    InvalidFlowConditionError,
+    InvalidGeometryError,
+    PyOpenChannelError,
+)
+from .flow_analysis import (
+    CriticalFlow,
+    EnergyEquation,
+    GraduallyVariedFlow,
+    MomentumEquation,
+    UniformFlow,
+)
 from .geometry import (
+    CircularChannel,
+    ParabolicChannel,
     RectangularChannel,
     TrapezoidalChannel,
     TriangularChannel,
-    CircularChannel,
-    ParabolicChannel,
 )
-
-from .hydraulics import (
-    ManningEquation,
-    ChezyEquation,
-    HydraulicRadius,
-    CriticalDepth,
-    NormalDepth,
-)
-
-from .flow_analysis import (
-    UniformFlow,
-    CriticalFlow,
-    GraduallyVariedFlow,
-    EnergyEquation,
-    MomentumEquation,
-)
-
-from .design import (
-    ChannelDesigner,
-    OptimalSections,
-    EconomicSections,
-)
-
-from .constants import (
-    GRAVITY,
-    WATER_DENSITY,
-    KINEMATIC_VISCOSITY,
-    CONVERSION_FACTORS,
-)
-
-from .exceptions import (
-    PyOpenChannelError,
-    InvalidGeometryError,
-    ConvergenceError,
-    InvalidFlowConditionError,
-)
-
-from .units import (
-    Units,
-    UnitSystem,
-    UnitConverter,
-    set_unit_system,
-    get_unit_system,
-    get_gravity,
-    get_manning_factor,
-    ft_to_m,
-    m_to_ft,
-    cfs_to_cms,
-    cms_to_cfs,
-    gpm_to_cms,
-    cms_to_gpm,
-)
-
 from .gvf import (
-    GVFSolver,
-    GVFEquation,
-    GVFResult,
-    ProfilePoint,
-    BoundaryType,
-    FlowRegime,
-    ProfileType,
-    ProfileClassifier,
-    WaterSurfaceProfile,
-    ProfileAnalyzer,
-    SlopeType,
-    ProfileCharacteristics,
-    DamAnalysis,
-    BridgeAnalysis,
-    ChuteAnalysis,
-    ChannelTransition,
     AnalysisResult,
     AnalysisType,
+    BoundaryType,
+    BridgeAnalysis,
+    ChannelTransition,
+    ChuteAnalysis,
+    DamAnalysis,
     DesignCriteria,
+    FlowRegime,
+    GVFEquation,
+    GVFResult,
+    GVFSolver,
+    ProfileAnalyzer,
+    ProfileCharacteristics,
+    ProfileClassifier,
+    ProfilePoint,
+    ProfileType,
+    SlopeType,
+    WaterSurfaceProfile,
+)
+from .hydraulics import (
+    ChezyEquation,
+    CriticalDepth,
+    HydraulicRadius,
+    ManningEquation,
+    NormalDepth,
 )
 
 # RVF (Rapidly Varied Flow) Components
 from .rvf import (
-    RVFSolver,
-    RVFAnalyzer,
-    RVFResult,
-    RVFRegime,
-    JumpType,
-    TransitionType,
-    ShockProperties,
+    AerationLevel,
+    CavitationRisk,
+    FlowCondition,
     FVMProfile,
-    GateFlowSolver,
     GateFlowAnalyzer,
-    GateFlowResult,
     GateFlowProfile,
+    GateFlowResult,
+    GateFlowSolver,
     GateGeometry,
     GateType,
-    FlowCondition,
-    CavitationRisk,
-    WeirFlowSolver,
+    JumpType,
+    RVFAnalyzer,
+    RVFRegime,
+    RVFResult,
+    RVFSolver,
+    ShockProperties,
+    TransitionType,
+    WeirCondition,
     WeirFlowAnalyzer,
-    WeirFlowResult,
     WeirFlowProfile,
+    WeirFlowResult,
+    WeirFlowSolver,
     WeirGeometry,
     WeirType,
-    WeirCondition,
-    AerationLevel,
 )
 
 # Spillway Utilities (Rigorous Analysis)
 from .spillway_utils import (
-    OgeeSpillway,
-    SpillwayHydraulics,
-    SpillwayGeometry,
+    create_wes_standard_spillway,
     NapeTrajectory,
+    OgeeSpillway,
     SpillwayFlowProfile,
+    SpillwayGeometry,
+    SpillwayHydraulics,
     SpillwayType,
     WESStandard,
-    create_wes_standard_spillway,
 )
+from .units import (
+    cfs_to_cms,
+    cms_to_cfs,
+    cms_to_gpm,
+    ft_to_m,
+    get_gravity,
+    get_manning_factor,
+    get_unit_system,
+    gpm_to_cms,
+    m_to_ft,
+    set_unit_system,
+    UnitConverter,
+    Units,
+    UnitSystem,
+)
+
 
 __all__ = [
     # Geometry classes
     "RectangularChannel",
-    "TrapezoidalChannel", 
+    "TrapezoidalChannel",
     "TriangularChannel",
     "CircularChannel",
     "ParabolicChannel",
-    
     # Hydraulics classes
     "ManningEquation",
     "ChezyEquation",
     "HydraulicRadius",
     "CriticalDepth",
     "NormalDepth",
-    
     # Flow analysis classes
     "UniformFlow",
-    "CriticalFlow", 
+    "CriticalFlow",
     "GraduallyVariedFlow",
     "EnergyEquation",
     "MomentumEquation",
-    
     # Design classes
     "ChannelDesigner",
     "OptimalSections",
     "EconomicSections",
-    
     # Constants
     "GRAVITY",
-    "WATER_DENSITY", 
+    "WATER_DENSITY",
     "KINEMATIC_VISCOSITY",
     "CONVERSION_FACTORS",
-    
     # Exceptions
     "PyOpenChannelError",
     "InvalidGeometryError",
-    "ConvergenceError", 
+    "ConvergenceError",
     "InvalidFlowConditionError",
-    
     # Units
     "Units",
     "UnitSystem",
@@ -193,7 +172,6 @@ __all__ = [
     "cms_to_cfs",
     "gpm_to_cms",
     "cms_to_gpm",
-    
     # GVF (Gradually Varied Flow)
     "GVFSolver",
     "GVFEquation",
@@ -207,7 +185,6 @@ __all__ = [
     "ProfileAnalyzer",
     "SlopeType",
     "ProfileCharacteristics",
-    
     # GVF Applications
     "DamAnalysis",
     "BridgeAnalysis",
@@ -216,7 +193,6 @@ __all__ = [
     "AnalysisResult",
     "AnalysisType",
     "DesignCriteria",
-    
     # RVF Components
     "RVFSolver",
     "RVFAnalyzer",
@@ -226,7 +202,6 @@ __all__ = [
     "TransitionType",
     "ShockProperties",
     "FVMProfile",
-    
     # Gate Flow Components
     "GateFlowSolver",
     "GateFlowAnalyzer",
@@ -236,7 +211,6 @@ __all__ = [
     "GateType",
     "FlowCondition",
     "CavitationRisk",
-    
     # Weir Flow Components
     "WeirFlowSolver",
     "WeirFlowAnalyzer",
@@ -246,7 +220,6 @@ __all__ = [
     "WeirType",
     "WeirCondition",
     "AerationLevel",
-    
     # Spillway Utilities
     "OgeeSpillway",
     "SpillwayHydraulics",

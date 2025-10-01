@@ -32,44 +32,42 @@ Applications:
 - Environmental flow analysis
 """
 
-from .solver import (
-    GVFSolver,
-    GVFEquation,
-    GVFResult,
-    ProfilePoint,
-    BoundaryType,
-    FlowRegime,
-)
-
-from .profiles import (
-    ProfileType,
-    ProfileClassifier,
-    WaterSurfaceProfile,
-    ProfileAnalyzer,
-    SlopeType,
-    ProfileCharacteristics,
-)
-
 # Applications (to be implemented)
 from .applications import (
-    DamAnalysis,
-    BridgeAnalysis,
-    ChuteAnalysis,
-    ChannelTransition,
     AnalysisResult,
     AnalysisType,
+    BridgeAnalysis,
+    ChannelTransition,
+    ChuteAnalysis,
+    DamAnalysis,
     DesignCriteria,
 )
+from .profiles import (
+    ProfileAnalyzer,
+    ProfileCharacteristics,
+    ProfileClassifier,
+    ProfileType,
+    SlopeType,
+    WaterSurfaceProfile,
+)
+from .solver import (
+    BoundaryType,
+    FlowRegime,
+    GVFEquation,
+    GVFResult,
+    GVFSolver,
+    ProfilePoint,
+)
+
 
 __all__ = [
     # Core GVF solver
     "GVFSolver",
-    "GVFEquation", 
+    "GVFEquation",
     "GVFResult",
     "ProfilePoint",
     "BoundaryType",
     "FlowRegime",
-    
     # Profile analysis
     "ProfileType",
     "ProfileClassifier",
@@ -77,10 +75,9 @@ __all__ = [
     "ProfileAnalyzer",
     "SlopeType",
     "ProfileCharacteristics",
-    
     # Applications
     "DamAnalysis",
-    "BridgeAnalysis", 
+    "BridgeAnalysis",
     "ChuteAnalysis",
     "ChannelTransition",
     "AnalysisResult",
