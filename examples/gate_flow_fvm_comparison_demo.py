@@ -560,7 +560,7 @@ ANALYTICAL METHOD:                                    FVM METHOD:
     ax_perf.set_xticklabels(methods)
 
     # Add value labels
-    for i, (time_val, point_val) in enumerate(zip(times, points)):
+    for i, (time_val, point_val) in enumerate(zip(times, points, strict=True)):
         ax_perf.text(
             0.8 + i,
             time_val + max(times) * 0.05,

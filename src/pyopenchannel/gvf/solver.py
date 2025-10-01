@@ -546,7 +546,9 @@ class GVFSolver:
         """Convert integration results to profile points with full hydraulic properties."""
         profile_points = []
 
-        for x, depth in zip(integration_result.x_values, integration_result.y_values):
+        for x, depth in zip(
+            integration_result.x_values, integration_result.y_values, strict=True
+        ):
             # Compute all flow properties at this point
             props = gvf_eq.compute_flow_properties(depth)
 

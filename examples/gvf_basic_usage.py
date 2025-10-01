@@ -185,7 +185,9 @@ def main():
 
             # Subplot 4: Energy grade line
             plt.subplot(2, 2, 4)
-            energy_heads = [d + v**2 / (2 * 9.81) for d, v in zip(depths, velocities)]
+            energy_heads = [
+                d + v**2 / (2 * 9.81) for d, v in zip(depths, velocities, strict=True)
+            ]
             plt.plot(
                 distances, energy_heads, "m-", linewidth=2, label="Energy grade line"
             )

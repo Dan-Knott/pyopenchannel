@@ -465,7 +465,7 @@ def create_jump_classification_plot(ax, result):
 
     # Create bars
     for i, (classification, (fr_min, fr_max), color) in enumerate(
-        zip(classifications, ranges, colors)
+        zip(classifications, ranges, colors, strict=True)
     ):
         ax.barh(
             i,

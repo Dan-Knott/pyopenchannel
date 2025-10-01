@@ -787,7 +787,7 @@ class WeirFlowSolver:
             # Calculate pressure distribution (critical for cavitation analysis)
             pressure_heads = []
             for i, (depth, velocity) in enumerate(
-                zip(fvm_result.depths, fvm_result.velocities)
+                zip(fvm_result.depths, fvm_result.velocities, strict=True)
             ):
                 # Pressure head considering elevation changes over weir
                 x = fvm_result.x_coordinates[i]

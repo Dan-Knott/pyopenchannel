@@ -217,7 +217,7 @@ def demonstrate_rating_curve_bc():
     test_depths = [1.2, 1.8, 2.3]
 
     print("Stage-Discharge Relationship:")
-    for stage, discharge in zip(stages, discharges):
+    for stage, discharge in zip(stages, discharges, strict=True):
         print(f"  h={stage:.1f}m → Q={discharge:.1f}m³/s")
 
     print("\nTesting Rating Curve BC:")

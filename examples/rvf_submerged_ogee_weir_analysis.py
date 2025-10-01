@@ -725,7 +725,7 @@ def create_energy_dissipation_plot(ax, result):
     bars = ax.bar(components, values, color=colors, alpha=0.7)
 
     # Add value labels on bars
-    for bar, value in zip(bars, values):
+    for bar, value in zip(bars, values, strict=True):
         height = bar.get_height()
         ax.text(
             bar.get_x() + bar.get_width() / 2.0,

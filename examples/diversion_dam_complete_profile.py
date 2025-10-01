@@ -987,7 +987,9 @@ def create_flow_regime_plot(ax, results):
     positions = [-200, 5, 12, 20, 100]
     colors = ["blue", "orange", "red", "purple", "cyan"]
 
-    for i, (regime, pos, color) in enumerate(zip(regimes, positions, colors)):
+    for i, (regime, pos, color) in enumerate(
+        zip(regimes, positions, colors, strict=True)
+    ):
         ax.barh(i, 50, left=pos - 25, color=color, alpha=0.7, height=0.6)
         ax.text(
             pos, i, regime, ha="center", va="center", fontweight="bold", fontsize=10

@@ -684,7 +684,7 @@ class GateFlowSolver:
             # Calculate pressure distribution (critical for cavitation analysis)
             pressure_heads = []
             for i, (depth, velocity) in enumerate(
-                zip(fvm_result.depths, fvm_result.velocities)
+                zip(fvm_result.depths, fvm_result.velocities, strict=True)
             ):
                 # Bernoulli equation: P/γ = (E - z - V²/2g) where z = channel bottom
                 pressure_head = specific_energies[i] - velocity**2 / (

@@ -331,7 +331,9 @@ def main():
 
         # Energy analysis
         plt.subplot(2, 3, 4)
-        energy_heads = [d + v**2 / (2 * 9.81) for d, v in zip(depths, velocities)]
+        energy_heads = [
+            d + v**2 / (2 * 9.81) for d, v in zip(depths, velocities, strict=True)
+        ]
         plt.plot(distances, energy_heads, "m-", linewidth=2, label="Energy grade line")
         plt.plot(distances, depths, "b-", linewidth=1.5, label="Water surface")
         plt.xlabel("Distance (m)")
