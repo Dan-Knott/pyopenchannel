@@ -152,6 +152,7 @@ extend-safe-fixes = [
 "./examples/*" = [
     "C401", # Allow generator set in examples
     "C408",  # Allow collection calls in examples i.e. dict(value="my-value")
+    "N801",  #  Class name should use CapWords convention"
 ]
 
 # Imports config (replace isort)
