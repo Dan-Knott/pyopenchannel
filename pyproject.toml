@@ -10,14 +10,14 @@ authors = [
 maintainers = [
     { name = "Alexius Academia", email = "alexius.sayco.academia@gmail.com" }
 ]
-requires-python = ">=3.9"
+requires-python = ">=3.12"
 dependencies = [
     "matplotlib>=3.9.4",
 ]
 
 keywords = [
     "hydraulics",
-    "open-channel-flow", 
+    "open-channel-flow",
     "civil-engineering",
     "water-resources",
     "channel-design",
@@ -28,7 +28,7 @@ keywords = [
 classifiers = [
     "Development Status :: 4 - Beta",
     "Intended Audience :: Science/Research",
-    "Intended Audience :: Education", 
+    "Intended Audience :: Education",
     "License :: OSI Approved :: MIT License",
     "Operating System :: OS Independent",
     "Programming Language :: Python :: 3",
@@ -96,36 +96,78 @@ include = [
     "/pyproject.toml"
 ]
 
-# Black configuration
-[tool.black]
+[tool.ruff]
+# Match black/isort defaults
 line-length = 88
-target-version = ['py39']
-include = '\.pyi?$'
-extend-exclude = '''
-/(
-  # directories
-  \.eggs
-  | \.git
-  | \.hg
-  | \.mypy_cache
-  | \.tox
-  | \.venv
-  | build
-  | dist
-)/
-'''
+target-version = "py312"  # match previous black/mypy target
 
-# isort configuration
-[tool.isort]
-profile = "black"
-multi_line_output = 3
-line_length = 88
-known_first_party = ["pyopenchannel"]
-known_third_party = ["pytest", "numpy", "matplotlib"]
+# Files to include / exclude
+include = ["*.py", "*.pyi"]
+exclude = [
+    ".eggs",
+    ".git",
+    ".hg",
+    ".mypy_cache",
+    ".tox",
+    ".venv",
+    "build",
+    "dist",
+]
+
+[tool.ruff.lint]
+# See https://docs.astral.sh/ruff/rules/
+select = [
+    "E",    # pycodestyle errors
+    "F",    # pyflakes
+    "I",    # isort checks
+    "B",    # bugbear
+    "C4",  # flake8-comprehensions
+    "N",    # pep8-naming
+    "RUF",  # ruff sepecific rules
+    "UP",   # pyupgrade (modern syntax)
+]
+ignore = [
+    "E501",  # line length (handled by formatter)
+    "B017", # Do not assert blind exception: `Exception`
+    "N806",   # Variable should be lowercase
+]
+# Fixable rules
+fixable = ["ALL"]
+unfixable = [
+    "B905", # Enforce strict argument on zip - but don't autofix as strict=False
+]
+
+# Imports config (replace isort)
+[tool.ruff.lint.isort]
+case-sensitive = false
+combine-as-imports = true
+force-sort-within-sections = true
+known-first-party = ["pyopenchannel"]
+known-third-party = ["pytest", "numpy", "matplotlib"]
+lines-after-imports = 2
+order-by-type = false
+section-order = [
+    "future",
+    "standard-library",
+    "third-party",
+    "first-party",
+    "local-folder"
+]
+split-on-trailing-comma=false
+
+[tool.ruff.lint.pydocstyle]
+convention = "google"
+
+# Formatting options (like black)
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"
+skip-magic-trailing-comma = false
+line-ending = "lf"
 
 # mypy configuration
 [tool.mypy]
-python_version = "3.9"
+python_version = "3.12"
 warn_return_any = true
 warn_unused_configs = true
 disallow_untyped_defs = true
