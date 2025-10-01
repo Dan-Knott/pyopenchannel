@@ -156,7 +156,7 @@ def main():
             distances = [p.distance for p in result.profile_points]
             depths = [p.depth for p in result.profile_points]
             velocities = [p.velocity for p in result.profile_points]
-            water_levels = [d for d in depths]  # Assuming channel bottom at elevation 0
+            water_levels = list(depths)  # Assuming channel bottom at elevation 0
 
             # Find backwater extent (where depth approaches normal depth)
             backwater_extent = 0
