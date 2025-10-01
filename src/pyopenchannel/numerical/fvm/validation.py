@@ -566,8 +566,8 @@ class ValidationSuite:
 
     def run_all_validations(
         self,
-        schemes: list[str] = ["lax_friedrichs", "hll"],
-        grid_sizes: list[int] = [50, 100, 200],
+        schemes: list[str] | None = None,
+        grid_sizes: list[int] | None = None,
     ) -> dict[str, list[ValidationResult]]:
         """
         Run complete validation suite.
@@ -579,6 +579,10 @@ class ValidationSuite:
         Returns:
             Dictionary of validation results by case
         """
+        if grid_sizes is None:
+            grid_sizes = [50, 100, 200]
+        if schemes is None:
+            schemes = ["lax_friedrichs", "hll"]
         all_results = {}
 
         print("🧪 RUNNING COMPLETE FVM VALIDATION SUITE")
