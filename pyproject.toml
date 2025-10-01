@@ -130,6 +130,7 @@ ignore = [
     "E501",  # line length (handled by formatter)
     "B017", # Do not assert blind exception: `Exception`
     "N806",   # Variable should be lowercase
+    "RUF002",  # Docstring contains greek letters
     "RUF003",  # Comments contains greek letters
     "B007",  # Loop control variable not used within loop body
     "F841",  # unused-variable
