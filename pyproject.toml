@@ -150,6 +150,7 @@ extend-safe-fixes = [
 
 [tool.ruff.lint.per-file-ignores]
 "./examples/*" = [
+    "C401", # Allow generator set in examples
     "C408",  # Allow collection calls in examples i.e. dict(value="my-value")
 ]
 
