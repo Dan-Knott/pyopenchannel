@@ -455,10 +455,14 @@ def create_spillway_profile_plot(
             y_profile.append(y_actual)
 
         # Extend profile upstream and downstream
-        x_extended = [-5, 0] + x_profile + [x_profile[-1] + 5, x_profile[-1] + 10]
-        y_extended = (
-            [crest_elev, crest_elev] + y_profile + [y_profile[-1], downstream_elev]
-        )
+        x_extended = [-5, 0, *x_profile, x_profile[-1] + 5, x_profile[-1] + 10]
+        y_extended = [
+            crest_elev,
+            crest_elev,
+            *y_profile,
+            y_profile[-1],
+            downstream_elev,
+        ]
 
         ax.plot(x_extended, y_extended, "k-", linewidth=2, label="Spillway Profile")
 
@@ -792,10 +796,13 @@ def create_detailed_spillway_plot(
         y_downstream = np.linspace(y_spillway[-1], downstream_apron_elevation, 20)
 
         # Complete profile
-        x_complete = list(x_upstream) + [0] + x_spillway + list(x_downstream)
-        y_complete = (
-            list(y_upstream) + [crest_elevation] + y_spillway + list(y_downstream)
-        )
+        x_complete = [*list(x_upstream), 0, *x_spillway, *list(x_downstream)]
+        y_complete = [
+            *list(y_upstream),
+            crest_elevation,
+            *y_spillway,
+            *list(y_downstream),
+        ]
 
         ax.plot(x_complete, y_complete, "k-", linewidth=3, label="Spillway Structure")
 
