@@ -336,7 +336,7 @@ class RVFSolver:
         except ImportError:
             raise ImportError(
                 "FVM solver not available. Install FVM components or use method='analytical'"
-            )
+            ) from None
 
     def analyze_hydraulic_jump(
         self,

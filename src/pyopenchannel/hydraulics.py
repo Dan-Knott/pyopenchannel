@@ -16,7 +16,7 @@ This module provides classes and functions for fundamental hydraulic calculation
 import math
 
 from .constants import DEFAULT_TOLERANCE, MAX_ITERATIONS
-from .exceptions import ConvergenceError, InvalidFlowConditionError
+from .exceptions import ConvergenceError, InvalidFlowConditionError, PyOpenChannelError
 from .geometry import ChannelGeometry
 from .validators import (
     validate_discharge,
@@ -337,7 +337,9 @@ class CriticalDepth:
 
             except Exception as e:
                 if iteration == 0:
-                    raise ConvergenceError(f"Critical depth calculation failed: {e}")
+                    raise ConvergenceError(
+                        f"Critical depth calculation failed: {e}"
+                    ) from e
                 # Try with different initial guess
                 depth = depth * 1.5
 
@@ -360,7 +362,7 @@ class CriticalDepth:
             t1 = channel.top_width(depth + delta)
             t2 = channel.top_width(depth - delta)
             return (t1 - t2) / (2 * delta)
-        except:
+        except PyOpenChannelError:
             # Fallback to forward difference
             t1 = channel.top_width(depth + delta)
             t0 = channel.top_width(depth)
@@ -478,7 +480,9 @@ class NormalDepth:
 
             except Exception as e:
                 if iteration == 0:
-                    raise ConvergenceError(f"Normal depth calculation failed: {e}")
+                    raise ConvergenceError(
+                        f"Normal depth calculation failed: {e}"
+                    ) from e
                 # Try with different initial guess
                 depth = depth * 1.2
 

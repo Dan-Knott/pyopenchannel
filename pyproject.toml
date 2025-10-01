@@ -135,6 +135,7 @@ ignore = [
     "F841",  # unused-variable
     "F401",  # unused-import
     "RUF059",  # Unpacked variable is never used
+    "N803",  # Argument name should be lowercase
 ]
 # Fixable rules
 fixable = ["ALL"]

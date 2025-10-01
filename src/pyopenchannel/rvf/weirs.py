@@ -452,7 +452,7 @@ class WeirFlowSolver:
         except ImportError:
             raise ImportError(
                 "FVM solver not available. Install FVM components or use method='analytical'"
-            )
+            ) from None
         self.rvf_solver = RVFSolver()
 
     def analyze_weir_flow(

@@ -12,6 +12,7 @@ This module provides classes for analyzing different types of flow:
 - Energy and momentum equations
 """
 
+from contextlib import suppress
 from dataclasses import dataclass
 import math
 
@@ -19,6 +20,7 @@ from .constants import DEFAULT_TOLERANCE, MAX_ITERATIONS
 from .exceptions import (
     ConvergenceError,
     InvalidFlowConditionError,
+    PyOpenChannelError,
     SupercriticalFlowError,
 )
 from .geometry import ChannelGeometry
@@ -601,13 +603,12 @@ class GraduallyVariedFlow:
         # Calculate critical and normal depths
         critical_depth = CriticalDepth.calculate(self.channel, discharge)
 
-        try:
+        # Steep slope - no normal depth exists
+        normal_depth = float("inf")
+        with suppress(PyOpenChannelError):
             normal_depth = NormalDepth.calculate(
                 self.channel, discharge, self.slope, self.manning_n
             )
-        except:
-            # Steep slope - no normal depth exists
-            normal_depth = float("inf")
 
         # Classify slope
         if self.slope == 0:

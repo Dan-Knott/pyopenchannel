@@ -590,7 +590,7 @@ class FVMSolver:
 
         except Exception as e:
             self.monitor.status = SolutionStatus.FAILED
-            raise ConvergenceError(f"FVM solver failed: {e!s}")
+            raise ConvergenceError(f"FVM solver failed: {e!s}") from e
 
         # Create result
         return self._create_result(grid, time_module.time() - start_time)

@@ -27,10 +27,12 @@ Applications:
 - Educational analysis
 """
 
+from contextlib import suppress
 from dataclasses import dataclass
 from enum import Enum
 from typing import Any
 
+from .. import PyOpenChannelError
 from ..geometry import ChannelGeometry
 from ..hydraulics import CriticalDepth, NormalDepth
 from .solver import FlowRegime, GVFResult, ProfilePoint
@@ -174,13 +176,13 @@ class ProfileClassifier:
 
         # Compute normal depth (if possible)
         normal_depth = None
-        try:
-            if slope > 0:
+
+        if slope > 0:
+            with suppress(PyOpenChannelError):
+                # May not exist for adverse/horizontal slopes
                 normal_depth = NormalDepth.calculate(
                     channel, discharge, slope, manning_n
                 )
-        except:
-            normal_depth = None  # May not exist for adverse/horizontal slopes
 
         # Classify slope type
         slope_type = self._classify_slope(
@@ -259,7 +261,7 @@ class ProfileClassifier:
             else:
                 return SlopeType.STEEP
 
-        except:
+        except Exception:
             # Fallback: compare normal and critical depths with more lenient tolerance
             if normal_depth is None:
                 return SlopeType.HORIZONTAL if slope == 0 else SlopeType.ADVERSE
