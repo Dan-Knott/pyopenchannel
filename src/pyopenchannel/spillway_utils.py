@@ -27,7 +27,8 @@ try:
 except ImportError:
     SCIPY_AVAILABLE = False
     warnings.warn(
-        "scipy not available. Some advanced spillway calculations may be limited."
+        "scipy not available. Some advanced spillway calculations may be limited.",
+        stacklevel=2,
     )
 
 # Import PyOpenChannel components
