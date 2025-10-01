@@ -108,7 +108,7 @@ class SpillwayHydraulics:
         exit_velocity: float,
         exit_depth: float,
         exit_angle: float = 15.0,  # degrees
-        downstream_apron_elevation: float = None,
+        downstream_apron_elevation: float | None = None,
         gravity: float = 9.81,
     ) -> NapeTrajectory:
         """

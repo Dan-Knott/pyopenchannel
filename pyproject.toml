@@ -130,11 +130,23 @@ ignore = [
     "E501",  # line length (handled by formatter)
     "B017", # Do not assert blind exception: `Exception`
     "N806",   # Variable should be lowercase
+    "RUF003",  # Comments contains greek letters
+    "B007",  # Loop control variable not used within loop body
+    "F841",  # unused-variable
+    "F401",  # unused-import
 ]
 # Fixable rules
 fixable = ["ALL"]
 unfixable = [
     "B905", # Enforce strict argument on zip - but don't autofix as strict=False
+]
+extend-safe-fixes = [
+    "RUF013",  #  PEP 484 prohibits implicit `Optional`
+]
+
+[tool.ruff.lint.per-file-ignores]
+"./examples/*" = [
+    "C408",  # Allow collection calls in examples i.e. dict(value="my-value")
 ]
 
 # Imports config (replace isort)
