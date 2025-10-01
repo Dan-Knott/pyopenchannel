@@ -61,26 +61,26 @@ from .solver import (
 
 
 __all__ = [
-    # Core GVF solver
-    "GVFSolver",
-    "GVFEquation",
-    "GVFResult",
-    "ProfilePoint",
-    "BoundaryType",
-    "FlowRegime",
-    # Profile analysis
-    "ProfileType",
-    "ProfileClassifier",
-    "WaterSurfaceProfile",
-    "ProfileAnalyzer",
-    "SlopeType",
-    "ProfileCharacteristics",
-    # Applications
-    "DamAnalysis",
-    "BridgeAnalysis",
-    "ChuteAnalysis",
-    "ChannelTransition",
     "AnalysisResult",
     "AnalysisType",
+    "BoundaryType",
+    "BridgeAnalysis",
+    "ChannelTransition",
+    "ChuteAnalysis",
+    # Applications
+    "DamAnalysis",
     "DesignCriteria",
+    "FlowRegime",
+    "GVFEquation",
+    "GVFResult",
+    # Core GVF solver
+    "GVFSolver",
+    "ProfileAnalyzer",
+    "ProfileCharacteristics",
+    "ProfileClassifier",
+    "ProfilePoint",
+    # Profile analysis
+    "ProfileType",
+    "SlopeType",
+    "WaterSurfaceProfile",
 ]

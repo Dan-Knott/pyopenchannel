@@ -63,33 +63,33 @@ __version__ = "0.5.0-dev"
 
 # Public API
 __all__ = [
-    # Core classes
-    "RVFSolver",
-    "RVFAnalyzer",
-    "RVFResult",
+    "AerationLevel",
+    "CavitationRisk",
+    "FVMProfile",
+    "FlowCondition",
+    "GateFlowAnalyzer",
+    "GateFlowProfile",
+    "GateFlowResult",
     # Gate flow classes
     "GateFlowSolver",
-    "GateFlowAnalyzer",
-    "GateFlowResult",
-    "GateFlowProfile",
     "GateGeometry",
-    # Weir flow classes
-    "WeirFlowSolver",
-    "WeirFlowAnalyzer",
-    "WeirFlowResult",
-    "WeirFlowProfile",
-    "WeirGeometry",
+    "GateType",
+    "JumpType",
+    "RVFAnalyzer",
     # Enums
     "RVFRegime",
-    "JumpType",
-    "TransitionType",
-    "GateType",
-    "FlowCondition",
-    "CavitationRisk",
-    "WeirType",
-    "WeirCondition",
-    "AerationLevel",
+    "RVFResult",
+    # Core classes
+    "RVFSolver",
     # Data structures
     "ShockProperties",
-    "FVMProfile",
+    "TransitionType",
+    "WeirCondition",
+    "WeirFlowAnalyzer",
+    "WeirFlowProfile",
+    "WeirFlowResult",
+    # Weir flow classes
+    "WeirFlowSolver",
+    "WeirGeometry",
+    "WeirType",
 ]

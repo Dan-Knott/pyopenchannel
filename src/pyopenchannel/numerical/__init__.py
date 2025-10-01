@@ -44,22 +44,22 @@ from .integration import (
 # )
 
 __all__ = [
+    "AdaptiveIntegrator",
+    "AnalyticalValidator",
+    "BackwardDifference",
+    "CentralDifference",
+    "DormandPrince",
+    "Event",
+    "EventDetector",
+    # Event detection and validation
+    "EventType",
+    # Finite difference methods
+    "FiniteDifferenceMethod",
+    "ForwardDifference",
+    "IntegrationResult",
     # Integration methods
     "RungeKutta4",
     "RungeKuttaFehlberg45",
-    "DormandPrince",
-    "AdaptiveIntegrator",
-    "IntegrationResult",
-    # Event detection and validation
-    "EventType",
-    "Event",
-    "EventDetector",
-    "AnalyticalValidator",
-    # Finite difference methods
-    "FiniteDifferenceMethod",
-    "CentralDifference",
-    "BackwardDifference",
-    "ForwardDifference",
     # Root finding methods (to be implemented)
     # "NewtonRaphson",
     # "Bisection",
